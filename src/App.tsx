@@ -341,9 +341,7 @@ export default function App() {
           isSidebarExpanded ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"
         )}>
           {/* Header to match center */}
-          <header className="h-14 flex items-center justify-center border-b border-density-border text-[10px] font-bold text-[#444] tracking-[0.2em] uppercase">
-            
-          </header>
+          
 
           <div className="p-4 flex flex-col h-full overflow-hidden">
             <button 
