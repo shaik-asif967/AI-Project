@@ -321,14 +321,14 @@ export default function App() {
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         className="relative flex flex-col border-r border-density-border bg-density-sidebar z-50 group cursor-default"
       >
-        {/* Indicator Handle: Horizontal lines at the top like in the center */}
+        {/* Indicator Handle: Vertical stacked lines for the sidebar toggle appearance */}
         <div className={cn(
-          "absolute left-0 w-full flex items-center justify-center gap-1.5 opacity-20 transition-all duration-300",
-          isSidebarExpanded ? "top-4" : "top-6"
+          "absolute left-0 w-full flex flex-col items-center justify-center gap-1 opacity-40 transition-all duration-300",
+          isSidebarExpanded ? "top-6" : "top-8"
         )}>
-          <div className="w-4 h-[1px] bg-density-accent" />
-          <div className="w-4 h-[1px] bg-density-accent" />
-          <div className="w-4 h-[1px] bg-density-accent" />
+          <div className="w-5 h-[1.5px] bg-density-accent" />
+          <div className="w-5 h-[1.5px] bg-density-accent" />
+          <div className="w-5 h-[1.5px] bg-density-accent" />
         </div>
 
         {/* Glow indicator line when collapsed */}
@@ -342,7 +342,7 @@ export default function App() {
         )}>
           {/* Header to match center */}
           <header className="h-14 flex items-center justify-center border-b border-density-border text-[10px] font-bold text-[#444] tracking-[0.2em] uppercase">
-            Navigation Index
+            
           </header>
 
           <div className="p-4 flex flex-col h-full overflow-hidden">
@@ -549,113 +549,161 @@ export default function App() {
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 1.02 }}
-                className="absolute inset-0 overflow-y-auto px-8 py-10 custom-scrollbar"
+                className="absolute inset-0 overflow-y-auto px-8 py-10 custom-scrollbar bg-black/20"
               >
-                <div className="max-w-4xl mx-auto space-y-12">
-                  <header>
-                    <div className="flex items-center gap-3 mb-2">
-                      <Trophy className="w-6 h-6 text-density-accent" />
-                      <h2 className="text-2xl font-black uppercase tracking-tight text-white">Task Mastery Protocol</h2>
+                <div className="max-w-5xl mx-auto space-y-12">
+                  <header className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                      <div className="flex items-center gap-3 mb-2">
+                        <Trophy className="w-8 h-8 text-density-accent" />
+                        <h2 className="text-3xl font-black uppercase tracking-tight text-white">Neural Mastery Core</h2>
+                      </div>
+                      <p className="text-sm text-[#888] max-w-xl leading-relaxed">
+                        Comprehensive audit of your cognitive evolution. Every interaction refines your neural profile and expands your knowledge horizon.
+                      </p>
                     </div>
-                    <p className="text-sm text-[#666] max-w-xl italic">
-                      Tracking cognitive resonance, concept acquisition, and task performance through neural feedback loops.
-                    </p>
+                    <div className="bg-density-surface p-4 rounded-xl border border-density-border-focused flex items-center gap-4">
+                      <div className="text-right">
+                        <div className="text-[10px] uppercase font-bold text-[#444] mb-1">Current Sync Level</div>
+                        <div className="text-lg font-black text-density-accent">{thinkingLevel}%</div>
+                      </div>
+                      <div className="w-12 h-12 rounded-full border-2 border-density-accent/20 flex items-center justify-center">
+                         <div className="w-8 h-8 rounded-full border-t-2 border-density-accent animate-spin" />
+                      </div>
+                    </div>
                   </header>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div className="p-6 bg-density-surface border border-density-border-focused rounded-2xl flex flex-col gap-4">
-                      <BarChart className="w-5 h-5 text-blue-400" />
-                      <div>
-                        <div className="text-[10px] uppercase font-bold text-[#444] mb-1">Mastery Points</div>
-                        <div className="text-3xl font-black text-white">{metrics.masteryPoints.toLocaleString()}</div>
+                  {/* High-Level Reports */}
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div className="p-6 bg-density-surface border border-density-border-focused rounded-2xl relative overflow-hidden group">
+                      <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <BarChart className="w-12 h-12" />
                       </div>
-                      <div className="w-full h-1 bg-black/40 rounded-full overflow-hidden">
-                        <div className="h-full bg-blue-500 w-[65%]" />
-                      </div>
+                      <div className="text-[10px] uppercase font-bold text-[#666] mb-4 tracking-widest">Total Mastery</div>
+                      <div className="text-4xl font-black text-white mb-2">{metrics.masteryPoints.toLocaleString()}</div>
+                      <div className="text-[9px] text-density-accent font-bold uppercase tracking-tighter">Points Accumulated</div>
                     </div>
-                    <div className="p-6 bg-density-surface border border-density-border-focused rounded-2xl flex flex-col gap-4">
-                      <CheckCircle2 className="w-5 h-5 text-green-400" />
-                      <div>
-                        <div className="text-[10px] uppercase font-bold text-[#444] mb-1">Tasks Completed</div>
-                        <div className="text-3xl font-black text-white">{metrics.tasksCompleted} <span className="text-sm text-[#444] font-normal">/ 50</span></div>
+                    <div className="p-6 bg-density-surface border border-density-border-focused rounded-2xl relative overflow-hidden group">
+                      <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <CheckCircle2 className="w-12 h-12" />
                       </div>
-                      <div className="w-full h-1 bg-black/40 rounded-full overflow-hidden">
-                        <div className="h-full bg-green-500 w-[24%]" />
-                      </div>
+                      <div className="text-[10px] uppercase font-bold text-[#666] mb-4 tracking-widest">Objectives</div>
+                      <div className="text-4xl font-black text-white mb-2">{metrics.tasksCompleted}</div>
+                      <div className="text-[9px] text-green-500 font-bold uppercase tracking-tighter">Verified Solutions</div>
                     </div>
-                    <div className="p-6 bg-density-surface border border-density-border-focused rounded-2xl flex flex-col gap-4">
-                      <Zap className="w-5 h-5 text-yellow-400" />
-                      <div>
-                        <div className="text-[10px] uppercase font-bold text-[#444] mb-1">Concepts Learnt</div>
-                        <div className="text-3xl font-black text-white">{metrics.learntConcepts.length}</div>
+                    <div className="p-6 bg-density-surface border border-density-border-focused rounded-2xl relative overflow-hidden group">
+                      <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <Zap className="w-12 h-12" />
                       </div>
-                      <div className="w-full h-1 bg-black/40 rounded-full overflow-hidden">
-                        <div className="h-full bg-yellow-500 w-[45%]" />
+                      <div className="text-[10px] uppercase font-bold text-[#666] mb-4 tracking-widest">Neural Load</div>
+                      <div className="text-4xl font-black text-white mb-2">{metrics.learntConcepts.length}</div>
+                      <div className="text-[9px] text-yellow-500 font-bold uppercase tracking-tighter">Concepts Ingested</div>
+                    </div>
+                    <div className="p-6 bg-density-surface border border-density-border-focused rounded-2xl relative overflow-hidden group">
+                      <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <Cpu className="w-12 h-12" />
                       </div>
+                      <div className="text-[10px] uppercase font-bold text-[#666] mb-4 tracking-widest">Efficiency</div>
+                      <div className="text-4xl font-black text-white mb-2">94.2<span className="text-sm">%</span></div>
+                      <div className="text-[9px] text-purple-400 font-bold uppercase tracking-tighter">Cognitive Flow</div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <section>
-                      <h3 className="text-sm font-bold uppercase tracking-widest text-[#555] mb-6 flex items-center gap-2">
-                        <History className="w-4 h-4" />
-                        Mastery Roadmap
-                      </h3>
-                      <div className="space-y-4">
-                        {MOCK_TASKS.map(task => (
-                          <div key={task.id} className="p-5 bg-density-sidebar border border-density-border-focused rounded-xl group hover:border-density-accent/30 transition-all">
-                            <div className="flex items-center justify-between mb-3">
-                              <span className={cn(
-                                "text-[9px] font-bold uppercase px-2 py-0.5 rounded",
-                                task.completed ? "bg-green-500/10 text-green-400" : "bg-yellow-500/10 text-yellow-500"
-                              )}>
-                                {task.completed ? 'Synchronized' : 'In Progress'}
-                              </span>
-                              <span className="text-[9px] text-[#444] font-mono">{task.difficulty}</span>
-                            </div>
-                            <h4 className="text-sm font-bold text-white mb-1">{task.title}</h4>
-                            <p className="text-[11px] text-[#666] leading-relaxed mb-4">{task.description}</p>
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-1.5">
-                                <Activity className="w-3 h-3 text-[#444]" />
-                                <span className="text-[10px] font-bold text-[#444] uppercase tracking-tighter">{task.category}</span>
-                              </div>
-                              {task.completed && (
-                                <div className="text-[10px] font-black text-density-accent">{task.score}% ACCURACY</div>
-                              )}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </section>
-
-                    <section className="space-y-8">
-                      <div>
-                        <h3 className="text-sm font-bold uppercase tracking-widest text-[#555] mb-6 flex items-center gap-2">
-                          <BrainCircuit className="w-4 h-4" />
-                          Acquired Concepts
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    <div className="lg:col-span-2 space-y-10">
+                      {/* Detailed Task Mastery Report */}
+                      <section>
+                        <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-[#666] mb-8 flex items-center gap-3">
+                          <div className="w-2 h-2 bg-density-accent rounded-full animate-pulse" />
+                          Mastery Evolution Report
                         </h3>
-                        <div className="flex flex-wrap gap-2">
-                          {metrics.learntConcepts.map((concept, i) => (
-                            <motion.span
-                              key={concept}
-                              initial={{ opacity: 0, y: 10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ delay: i * 0.05 }}
-                              className="px-3 py-1.5 bg-density-surface border border-density-border-focused text-[10px] rounded-full text-blue-300 font-mono font-bold tracking-tight hover:bg-density-accent/10 transition-colors cursor-default"
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {MOCK_TASKS.map(task => (
+                            <motion.div 
+                              key={task.id} 
+                              whileHover={{ y: -4, borderColor: "rgba(59, 130, 246, 0.5)" }}
+                              className="p-6 bg-density-sidebar/50 border border-density-border-focused rounded-2xl transition-all relative overflow-hidden group"
                             >
-                              {concept}
-                            </motion.span>
+                              <div className={cn(
+                                "absolute top-0 right-0 w-1 h-full",
+                                task.completed ? "bg-green-500" : "bg-yellow-500"
+                              )} />
+                              <div className="flex items-center justify-between mb-4">
+                                <span className={cn(
+                                  "text-[9px] font-black uppercase px-2 py-1 rounded tracking-widest",
+                                  task.completed ? "bg-green-500/10 text-green-400" : "bg-yellow-500/10 text-yellow-500"
+                                )}>
+                                  {task.completed ? 'SYNCHRONIZED' : 'IN_PROGRESS'}
+                                </span>
+                                <span className="text-[9px] text-[#555] font-mono tracking-tighter">{task.difficulty}</span>
+                              </div>
+                              <h4 className="text-base font-bold text-white mb-2">{task.title}</h4>
+                              <p className="text-xs text-[#888] leading-relaxed mb-6 h-12 overflow-hidden">{task.description}</p>
+                              
+                              <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                                <div className="flex items-center gap-2">
+                                  <div className="w-6 h-6 rounded bg-black/40 flex items-center justify-center">
+                                    <Target className="w-3 h-3 text-[#444]" />
+                                  </div>
+                                  <span className="text-[10px] font-bold text-[#555] uppercase tracking-widest">{task.category}</span>
+                                </div>
+                                {task.completed && (
+                                  <div className="bg-black/30 px-3 py-1 rounded-full border border-density-accent/20">
+                                    <span className="text-[10px] font-black text-density-accent">{task.score}% CORE_SYNC</span>
+                                  </div>
+                                )}
+                              </div>
+                            </motion.div>
                           ))}
                         </div>
-                      </div>
-                      <div className="p-6 bg-gradient-to-br from-density-accent/5 to-purple-500/5 border border-density-accent/20 rounded-2xl">
-                         <h4 className="text-xs font-black uppercase text-density-accent mb-2">Weekly Synthesis Report</h4>
-                         <p className="text-[11px] text-[#666] leading-relaxed italic">
-                           Your neural link has shown strong affinity for abstract logic and pattern recognition. Mastery in "Quantum Logic" is approaching critical mass. Recommendation: Explore "Temporal Anchoring" to further stabilize heuristic mapping.
-                         </p>
-                      </div>
-                    </section>
+                      </section>
+                    </div>
+
+                    <div className="space-y-10">
+                      {/* Learning Progress Summary */}
+                      <section className="bg-density-surface/30 p-8 rounded-3xl border border-density-border-focused">
+                        <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-[#666] mb-8 flex items-center gap-3">
+                          <BrainCircuit className="w-4 h-4 text-density-accent" />
+                          Cognitive Audit
+                        </h3>
+                        <div className="space-y-6">
+                           <div className="p-5 bg-black/40 rounded-2xl border border-white/5">
+                              <h4 className="text-[10px] font-black uppercase text-density-accent mb-3 tracking-widest">Top Learned Concepts</h4>
+                              <div className="flex flex-wrap gap-2">
+                                {metrics.learntConcepts.map((concept) => (
+                                  <span key={concept} className="px-3 py-1 bg-density-accent/5 border border-density-accent/20 text-[9px] rounded-md text-white font-mono uppercase">
+                                    {concept}
+                                  </span>
+                                ))}
+                              </div>
+                           </div>
+
+                           <div className="p-5 bg-black/40 rounded-2xl border border-white/5">
+                              <h4 className="text-[10px] font-black uppercase text-purple-400 mb-3 tracking-widest">Neural Affinity</h4>
+                              <div className="space-y-4">
+                                {metrics.preferences.slice(0, 3).map((pref, i) => (
+                                   <div key={pref} className="space-y-2">
+                                      <div className="flex justify-between text-[9px] font-bold text-[#666] uppercase">
+                                        <span>{pref}</span>
+                                        <span>{90 - (i * 12)}%</span>
+                                      </div>
+                                      <div className="w-full h-1 bg-black/50 rounded-full">
+                                         <div className="h-full bg-purple-500 rounded-full" style={{ width: `${90 - (i * 12)}%` }} />
+                                      </div>
+                                   </div>
+                                ))}
+                              </div>
+                           </div>
+
+                           <div className="p-6 bg-gradient-to-br from-density-accent/10 to-transparent rounded-2xl border border-density-accent/20">
+                              <h4 className="text-[11px] font-black text-white uppercase mb-2">Growth Analysis</h4>
+                              <p className="text-[11px] text-[#666] leading-relaxed italic">
+                                "Cortex has detected a significant pivot towards advanced architectural patterns. Your ability to bridge divergent semantic concepts is increasing by 4.2% per session."
+                              </p>
+                           </div>
+                        </div>
+                      </section>
+                    </div>
                   </div>
                 </div>
               </motion.div>
